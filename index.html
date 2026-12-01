@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuentas Médicas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="aplicacion">
+
+        <!-- Menú lateral -->
+        <aside class="menu">
+            <div class="logo">
+                <h2>✚ Cuentas Médicas</h2>
+                <p>Gestión administrativa</p>
+            </div>
+
+            <nav>
+                <a href="#" class="activo" data-vista="inicio">⌂ Inicio</a>
+                <a href="#" data-vista="facturas">▤ Facturas</a>
+                <a href="#" data-vista="glosas">▣ Glosas y soportes</a>
+                <a href="#" data-vista="reportes">▥ Reportes</a>
+            </nav>
+
+               
+            <div class="usuario">
+                <strong>Administrador</strong>
+                <small>Panel de gestión</small>
+            </div>
+        </aside>
+
+        <!-- Contenido principal -->
+        
+    <main class="contenido">
+
+    <!-- VISTA 1: INICIO -->
+    <section id="inicio" class="vista activa">
+        <header class="encabezado">
+            <div>
+                <h1>Panel principal</h1>
+                <p>Bienvenido al sistema de gestión de cuentas médicas.</p>
+            </div>
+            <span class="perfil">Administrador</span>
+        </header>
+
+        <section class="indicadores">
+            <article class="tarjeta">
+                <p>Facturas registradas</p>
+                <h2 id="total-facturas">125</h2>
+            </article>
+            <article class="tarjeta">
+                <p>Cuentas pendientes</p>
+                <h2 id="cuentas-pendientes">28</h2>
+            </article>
+            <article class="tarjeta">
+                <p>Glosas pendientes</p>
+                <h2>12</h2>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Seguimiento de cuentas</h2>
+            <p>Resumen de las actividades administrativas.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Factura</th>
+                        <th>Prestador</th>
+                        <th>Valor</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FM-001</td>
+                        <td>IPS Salud Integral</td>
+                        <td>$850.000</td>
+                        <td>Pendiente</td>
+                    </tr>
+                    <tr>
+                        <td>FM-002</td>
+                        <td>Centro Médico Vida</td>
+                        <td>$620.000</td>
+                        <td>En revisión</td>
+                    </tr>
+                    <tr>
+                        <td>FM-003</td>
+                        <td>IPS Bienestar</td>
+                        <td>$430.000</td>
+                        <td>Aceptada</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </section>
+
+    <!-- VISTA 2: FACTURAS -->
+    <section id="facturas" class="vista">
+        <header class="encabezado">
+            <div>
+                <h1>Registro de facturas</h1>
+                <p>Consulta y organización de cuentas médicas.</p>
+            </div>
+        </header>
+
+        <section class="panel">
+            <h2>Registrar nueva factura</h2>
+            <form class="formulario">
+                <label>Número de factura</label>
+                <input type="text" placeholder="Ej. FM-004">
+
+                <label>Nombre del prestador</label>
+                <input type="text" placeholder="Nombre de la IPS">
+
+                <label>Fecha de radicación</label>
+                <input type="date">
+
+                <label>Valor de la factura</label>
+                <input type="number" placeholder="Ingrese el valor">
+
+                <button type="button">Registrar factura</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Facturas registradas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Factura</th>
+                        <th>Prestador</th>
+                        <th>Valor</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>FM-001</td>
+                        <td>IPS Salud Integral</td>
+                        <td>$850.000</td>
+                        <td>Pendiente</td>
+                    </tr>
+                    <tr>
+                        <td>FM-002</td>
+                        <td>Centro Médico Vida</td>
+                        <td>$620.000</td>
+                        <td>En revisión</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </section>
+
+   
+<!-- VISTA 3: GLOSAS Y SOPORTES -->
+<section id="glosas" class="vista">
+    <header class="encabezado">
+        <div>
+            <h1>Glosas y soportes</h1>
+            <p>Seguimiento de glosas y documentos asociados.</p>
+        </div>
+    </header>
+
+    <section class="panel">
+        <h2>Registrar nueva glosa</h2>
+
+        <form class="formulario-glosa">
+
+            <div class="campo-glosa">
+                <label for="factura-glosa">Número de factura</label>
+                <select id="factura-glosa">
+                    <option value="">Seleccione una factura</option>
+                </select>
+            </div>
+
+            <div class="campo-glosa">
+                <label for="codigo-glosa">Código de glosa</label>
+                <select id="codigo-glosa">
+                    <option value="">Seleccione un código de glosa</option>
+                </select>
+            </div>
+
+            <div class="campo-glosa">
+                <label for="descripcion-glosa">Descripción de la glosa</label>
+                <textarea id="descripcion-glosa" rows="4" readonly
+                    placeholder="La descripción aparecerá al seleccionar el código"></textarea>
+            </div>
+
+            <div class="campo-glosa">
+                <label for="fecha-glosa">Fecha límite de respuesta</label>
+                <input type="date" id="fecha-glosa">
+            </div>
+
+            <button type="button">Registrar glosa</button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Seguimiento de glosas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Factura</th>
+                    <th>Motivo</th>
+                    <th>Fecha límite</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-glosas">
+                <tr>
+                    <td>FM-001</td>
+                    <td>Soporte incompleto</td>
+                    <td>20/11/2026</td>
+                    <td>Pendiente</td>
+                </tr>
+                <tr>
+                    <td>FM-002</td>
+                    <td>Diferencia en valores</td>
+                    <td>25/11/2026</td>
+                    <td>En revisión</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</section>
+
+        <section class="panel">
+            <h2>Documentos de soporte</h2>
+            <p>Consulta de documentos relacionados con cada factura.</p>
+            <div class="documento">
+                <span>📄 Soporte_FM001.pdf</span>
+                <span class="estado proceso">Disponible</span>
+            </div>
+            <div class="documento">
+                <span>📄 Respuesta_FM002.pdf</span>
+                <span class="estado pendiente">Por revisar</span>
+            </div>
+        </section>
+    </section>
+
+    <!-- VISTA 4: REPORTES -->
+    <section id="reportes" class="vista">
+        <header class="encabezado">
+            <div>
+                <h1>Reportes de gestión</h1>
+                <p>Resumen de la información administrativa.</p>
+            </div>
+        </header>
+
+        <section class="indicadores">
+            <article class="tarjeta">
+                <p>Total de facturas</p>
+                <h2 id="total-reportes">125</h2>
+            </article>
+            <article class="tarjeta">
+                <p>Glosas registradas</p>
+                <h2>32</h2>
+            </article>
+            <article class="tarjeta">
+                <p>Cuentas aceptadas</p>
+                <h2>85</h2>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Resumen de estados</h2>
+            <div class="barra-reporte">
+                <span>Facturas aceptadas</span>
+                <div class="barra"><div style="width:68%"></div></div>
+                <strong>68%</strong>
+            </div>
+            <div class="barra-reporte">
+                <span>Cuentas pendientes</span>
+                <div class="barra"><div style="width:22%"></div></div>
+                <strong>22%</strong>
+            </div>
+            <div class="barra-reporte">
+                <span>En revisión</span>
+                <div class="barra"><div style="width:10%"></div></div>
+                <strong>10%</strong>
+            </div>
+        </section>
+        </main>
+    </div>
+<script src="catalogo-glosas.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
